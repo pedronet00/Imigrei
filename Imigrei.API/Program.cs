@@ -197,4 +197,9 @@ using (var escopo = app.Services.CreateScope())
 
 await IdentityDataSeeder.SeedAsync(app.Services);
 
+// Dados fictícios para demonstração. Ligado só por configuração explícita
+// (Seed__Imigrantes=true ou --Seed:Imigrantes=true) e só com o banco vazio.
+if (app.Configuration.GetValue<bool>("Seed:Imigrantes"))
+    await ImigranteDataSeeder.SeedAsync(app.Services);
+
 app.Run();

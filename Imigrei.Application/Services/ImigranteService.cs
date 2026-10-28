@@ -31,7 +31,7 @@ public class ImigranteService : IImigranteService
 
     public async Task<ImigranteResponseDto> CreateAsync(ImigranteRequestDto dto, CancellationToken cancellationToken = default)
     {
-        if (await _repository.ExistsByEmailAsync(dto.Email, cancellationToken))
+        if (await _repository.ExistsByEmailAsync(dto.Email, cancellationToken: cancellationToken))
             throw new DomainException("Já existe um imigrante cadastrado com este e-mail.");
 
         var imigrante = new Imigrante(
@@ -54,6 +54,10 @@ public class ImigranteService : IImigranteService
     {
         var imigrante = await _repository.GetByIdAsync(id, cancellationToken)
             ?? throw new DomainException("Imigrante não encontrado.");
+
+        // Sem isso, trocar para um e-mail já usado só falha no índice único do banco (500).
+        if (await _repository.ExistsByEmailAsync(dto.Email, id, cancellationToken))
+            throw new DomainException("Já existe um imigrante cadastrado com este e-mail.");
 
         // Muta o próprio agregado, que já está rastreado pelo contexto. Criar uma
         // segunda instância com o mesmo Id faria o ORM recusar o attach.

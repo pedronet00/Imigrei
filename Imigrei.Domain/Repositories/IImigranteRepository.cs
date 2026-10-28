@@ -9,6 +9,6 @@ public interface IImigranteRepository
     Task AddAsync(Imigrante imigrante, CancellationToken cancellationToken = default);
     void Update(Imigrante imigrante);
     void Delete(Imigrante imigrante);
-    Task<bool> ExistsByEmailAsync(string email, CancellationToken cancellationToken = default);
+    Task<bool> ExistsByEmailAsync(string email, Guid? ignorarId = null, CancellationToken cancellationToken = default);
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
 }

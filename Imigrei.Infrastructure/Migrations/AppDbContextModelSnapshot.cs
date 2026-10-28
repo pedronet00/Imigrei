@@ -70,7 +70,6 @@ namespace Imigrei.Infrastructure.Migrations
                         .HasColumnType("char(36)");
 
                     b.Property<string>("Bairro")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<string>("BairroTrabalho")
@@ -78,7 +77,6 @@ namespace Imigrei.Infrastructure.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<string>("Cep")
-                        .IsRequired()
                         .HasMaxLength(9)
                         .HasColumnType("varchar(9)");
 
@@ -88,7 +86,6 @@ namespace Imigrei.Infrastructure.Migrations
                         .HasColumnType("varchar(9)");
 
                     b.Property<string>("Cidade")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<string>("CidadeEntradaBrasil")
@@ -144,7 +141,6 @@ namespace Imigrei.Infrastructure.Migrations
                         .HasColumnType("varchar(50)");
 
                     b.Property<string>("Logradouro")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<string>("LogradouroTrabalho")
@@ -171,7 +167,7 @@ namespace Imigrei.Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("varchar(200)");
 
-                    b.Property<int>("Numero")
+                    b.Property<int?>("Numero")
                         .HasColumnType("int");
 
                     b.Property<string>("NumeroDocumentoViagem")
@@ -209,7 +205,6 @@ namespace Imigrei.Infrastructure.Migrations
                         .HasColumnType("varchar(20)");
 
                     b.Property<string>("Uf")
-                        .IsRequired()
                         .HasMaxLength(2)
                         .HasColumnType("varchar(2)");
 

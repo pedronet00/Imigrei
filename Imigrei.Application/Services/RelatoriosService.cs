@@ -67,7 +67,7 @@ public class RelatoriosService : IRelatoriosService
                 i.PaisOrigem,
                 i.Email,
                 i.Telefone,
-                $"{i.Cidade}/{i.Uf}",
+                string.Join("/", new[] { i.Cidade, i.Uf }.Where(p => p is not null)),
                 RotulosRelatorio.De(i.StatusEmissaoCPF),
             }).ToList(),
             [

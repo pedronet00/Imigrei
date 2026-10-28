@@ -38,13 +38,13 @@ public record ImigranteDetalheResponseDto(
     string UfEntradaBrasil,
 
     // Endereço residencial
-    string Cep,
-    string Logradouro,
-    int Numero,
+    string? Cep,
+    string? Logradouro,
+    int? Numero,
     string? Complemento,
-    string Bairro,
-    string Cidade,
-    string Uf,
+    string? Bairro,
+    string? Cidade,
+    string? Uf,
 
     // Endereço de trabalho
     string CepTrabalho,

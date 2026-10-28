@@ -35,10 +35,10 @@ public class ImigranteRepository : IImigranteRepository
     public void Delete(Imigrante imigrante)
         => _context.Imigrantes.Remove(imigrante);
 
-    public async Task<bool> ExistsByEmailAsync(string email, CancellationToken cancellationToken = default)
+    public async Task<bool> ExistsByEmailAsync(string email, Guid? ignorarId = null, CancellationToken cancellationToken = default)
         => await _context.Imigrantes
             .AsNoTracking()
-            .AnyAsync(i => i.Email == email, cancellationToken);
+            .AnyAsync(i => i.Email == email && i.Id != ignorarId, cancellationToken);
 
     public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
         => await _context.SaveChangesAsync(cancellationToken);

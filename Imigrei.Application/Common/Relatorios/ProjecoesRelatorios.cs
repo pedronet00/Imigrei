@@ -9,8 +9,8 @@ public sealed record ImigranteRelatorio(
     string PaisOrigem,
     string Email,
     string Telefone,
-    string Cidade,
-    string Uf,
+    string? Cidade,
+    string? Uf,
     StatusEmissaoCPFEnum StatusEmissaoCPF,
     DateTime DataCadastro);
 

@@ -16,8 +16,8 @@ public record ImigranteResponseDto(
     string Email,
     string PaisOrigem,
     DateTime DataEntradaBrasil,
-    string Cidade,
-    string Uf
+    string? Cidade,
+    string? Uf
 )
 {
     public static ImigranteResponseDto FromEntity(Imigrante i) =>
