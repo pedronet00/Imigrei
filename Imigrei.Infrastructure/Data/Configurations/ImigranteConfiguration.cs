@@ -23,9 +23,9 @@ public class ImigranteConfiguration : IEntityTypeConfiguration<Imigrante>
         builder.Property(i => i.NomePai).HasMaxLength(200).IsRequired();
         builder.Property(i => i.Telefone).HasMaxLength(20).IsRequired();
         builder.Property(i => i.Cep).HasMaxLength(9);
-        builder.Property(i => i.CepTrabalho).HasMaxLength(9).IsRequired();
+        builder.Property(i => i.CepTrabalho).HasMaxLength(9);
         builder.Property(i => i.Uf).HasMaxLength(2);
-        builder.Property(i => i.UfTrabalho).HasMaxLength(2).IsRequired();
+        builder.Property(i => i.UfTrabalho).HasMaxLength(2);
         builder.Property(i => i.UfEntradaBrasil).HasMaxLength(2).IsRequired();
         builder.Property(i => i.Cpf).HasMaxLength(11);
 

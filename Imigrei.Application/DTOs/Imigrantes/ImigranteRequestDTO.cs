@@ -31,12 +31,12 @@ public record ImigranteRequestDto(
     string? Bairro,
     string? Cidade,
     string? Uf,
-    string CepTrabalho,
-    string LogradouroTrabalho,
-    int NumeroTrabalho,
+    string? CepTrabalho,
+    string? LogradouroTrabalho,
+    int? NumeroTrabalho,
     string? ComplementoTrabalho,
-    string BairroTrabalho,
-    string CidadeTrabalho,
-    string UfTrabalho,
+    string? BairroTrabalho,
+    string? CidadeTrabalho,
+    string? UfTrabalho,
     string Telefone
 );

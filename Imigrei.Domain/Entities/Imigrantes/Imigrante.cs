@@ -63,19 +63,19 @@ public class Imigrante
 
     public string? Uf { get; private set; }
 
-    public string CepTrabalho { get; private set; } = string.Empty;
+    public string? CepTrabalho { get; private set; }
 
-    public string LogradouroTrabalho { get; private set; } = string.Empty;
+    public string? LogradouroTrabalho { get; private set; }
 
-    public int NumeroTrabalho { get; private set; }
+    public int? NumeroTrabalho { get; private set; }
 
     public string? ComplementoTrabalho { get; private set; }
 
-    public string BairroTrabalho { get; private set; } = string.Empty;
+    public string? BairroTrabalho { get; private set; }
 
-    public string CidadeTrabalho { get; private set; } = string.Empty;
+    public string? CidadeTrabalho { get; private set; }
 
-    public string UfTrabalho { get; private set; } = string.Empty;
+    public string? UfTrabalho { get; private set; }
 
     public string Telefone { get; private set; } = string.Empty;
 
@@ -133,13 +133,13 @@ public class Imigrante
         string? bairro,
         string? cidade,
         string? uf,
-        string cepTrabalho,
-        string logradouroTrabalho,
-        int numeroTrabalho,
+        string? cepTrabalho,
+        string? logradouroTrabalho,
+        int? numeroTrabalho,
         string? complementoTrabalho,
-        string bairroTrabalho,
-        string cidadeTrabalho,
-        string ufTrabalho,
+        string? bairroTrabalho,
+        string? cidadeTrabalho,
+        string? ufTrabalho,
         string telefone)
     {
         DefinirDados(
@@ -191,13 +191,13 @@ public class Imigrante
         string? bairro,
         string? cidade,
         string? uf,
-        string cepTrabalho,
-        string logradouroTrabalho,
-        int numeroTrabalho,
+        string? cepTrabalho,
+        string? logradouroTrabalho,
+        int? numeroTrabalho,
         string? complementoTrabalho,
-        string bairroTrabalho,
-        string cidadeTrabalho,
-        string ufTrabalho,
+        string? bairroTrabalho,
+        string? cidadeTrabalho,
+        string? ufTrabalho,
         string telefone)
     {
         DefinirDados(
@@ -240,13 +240,13 @@ public class Imigrante
         string? bairro,
         string? cidade,
         string? uf,
-        string cepTrabalho,
-        string logradouroTrabalho,
-        int numeroTrabalho,
+        string? cepTrabalho,
+        string? logradouroTrabalho,
+        int? numeroTrabalho,
         string? complementoTrabalho,
-        string bairroTrabalho,
-        string cidadeTrabalho,
-        string ufTrabalho,
+        string? bairroTrabalho,
+        string? cidadeTrabalho,
+        string? ufTrabalho,
         string telefone)
     {
         Nome = nome;
@@ -277,13 +277,13 @@ public class Imigrante
         Bairro = Opcional(bairro);
         Cidade = Opcional(cidade);
         Uf = Opcional(uf)?.ToUpperInvariant();
-        CepTrabalho = cepTrabalho;
-        LogradouroTrabalho = logradouroTrabalho;
-        NumeroTrabalho = numeroTrabalho;
-        ComplementoTrabalho = complementoTrabalho;
-        BairroTrabalho = bairroTrabalho;
-        CidadeTrabalho = cidadeTrabalho;
-        UfTrabalho = ufTrabalho;
+        CepTrabalho = Opcional(cepTrabalho);
+        LogradouroTrabalho = Opcional(logradouroTrabalho);
+        NumeroTrabalho = numeroTrabalho == 0 ? null : numeroTrabalho;
+        ComplementoTrabalho = Opcional(complementoTrabalho);
+        BairroTrabalho = Opcional(bairroTrabalho);
+        CidadeTrabalho = Opcional(cidadeTrabalho);
+        UfTrabalho = Opcional(ufTrabalho)?.ToUpperInvariant();
         Telefone = telefone;
     }
 
@@ -367,22 +367,14 @@ public class Imigrante
         if (Uf is not null && !UfsValidas.Contains(Uf))
             throw new DomainException("UF residencial é inválida.");
 
-        if (string.IsNullOrWhiteSpace(CepTrabalho) || !CepRegex.IsMatch(CepTrabalho))
+        // Endereço de trabalho também é opcional (nem todo imigrante está empregado).
+        if (CepTrabalho is not null && !CepRegex.IsMatch(CepTrabalho))
             throw new DomainException("CEP do trabalho está em formato inválido. Use 00000-000.");
 
-        if (string.IsNullOrWhiteSpace(LogradouroTrabalho))
-            throw new DomainException("Logradouro do trabalho não pode ser vazio.");
+        if (NumeroTrabalho is < 0)
+            throw new DomainException("Número do endereço de trabalho não pode ser negativo.");
 
-        if (NumeroTrabalho <= 0)
-            throw new DomainException("Número do endereço de trabalho deve ser maior que zero.");
-
-        if (string.IsNullOrWhiteSpace(BairroTrabalho))
-            throw new DomainException("Bairro do trabalho não pode ser vazio.");
-
-        if (string.IsNullOrWhiteSpace(CidadeTrabalho))
-            throw new DomainException("Cidade do trabalho não pode ser vazia.");
-
-        if (string.IsNullOrWhiteSpace(UfTrabalho) || !UfsValidas.Contains(UfTrabalho.ToUpperInvariant()))
+        if (UfTrabalho is not null && !UfsValidas.Contains(UfTrabalho))
             throw new DomainException("UF do trabalho é inválida.");
 
         var digitosTelefone = new string(Telefone?.Where(char.IsDigit).ToArray() ?? Array.Empty<char>());

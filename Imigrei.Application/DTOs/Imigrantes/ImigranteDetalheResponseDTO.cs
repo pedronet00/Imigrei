@@ -47,13 +47,13 @@ public record ImigranteDetalheResponseDto(
     string? Uf,
 
     // Endereço de trabalho
-    string CepTrabalho,
-    string LogradouroTrabalho,
-    int NumeroTrabalho,
+    string? CepTrabalho,
+    string? LogradouroTrabalho,
+    int? NumeroTrabalho,
     string? ComplementoTrabalho,
-    string BairroTrabalho,
-    string CidadeTrabalho,
-    string UfTrabalho,
+    string? BairroTrabalho,
+    string? CidadeTrabalho,
+    string? UfTrabalho,
 
     DateTime DataCadastro)
 {
