@@ -26,8 +26,11 @@ services:
       ConnectionStrings__MySql: "Server=db;Port=3306;Database=imigrei;User=imigrei;Password=${MYSQL_PASSWORD};Connection Timeout=60;"
       Jwt__SecretKey: ${JWT_SECRET}
       Cors__Origens__0: ${FRONTEND_URL}
+      Loki__Url: http://loki:3100
     volumes:
       - arquivos:/app/storage/imigrantes
+    # default: fala com o db e o caddy deste compose; infra: alcança o Loki.
+    networks: [default, infra]
 
   caddy:
     image: caddy:2
@@ -49,3 +52,7 @@ volumes:
   arquivos:
   caddy-data:
   caddy-config:
+
+networks:
+  infra:
+    external: true

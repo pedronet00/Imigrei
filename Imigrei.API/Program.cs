@@ -1,4 +1,5 @@
 using Imigrei.API.Authentication;
+using Imigrei.API.Logging;
 using Imigrei.API.Middleware;
 using Imigrei.API.OpenApi;
 using Imigrei.Application;
@@ -14,12 +15,16 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
+using Serilog;
+using Serilog.Events;
 using System.Globalization;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddImigreiLogging();
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -174,6 +179,15 @@ builder.Services.AddOpenApi(options => options.AddDocumentTransformer<BearerSecu
 var app = builder.Build();
 
 app.UseForwardedHeaders();
+app.UseMiddleware<CorrelationIdMiddleware>();
+app.UseSerilogRequestLogging(o =>
+{
+    o.GetLevel = (context, _, ex) =>
+        ex is not null || context.Response.StatusCode >= 500 ? LogEventLevel.Error : LogEventLevel.Information;
+    // O log de fim de requisição é escrito fora da autenticação; o id do usuário entra por aqui.
+    o.EnrichDiagnosticContext = (diagnostico, context) =>
+        diagnostico.Set("UsuarioId", context.RequestServices.GetRequiredService<ICurrentUser>().Id);
+});
 
 app.UseExceptionHandler();
 
@@ -184,6 +198,7 @@ app.UseCors("AllowAll");
 
 // Autenticação antes do rate limit, para particionar pelo usuário do token.
 app.UseAuthentication();
+app.UseMiddleware<UsuarioLogContextMiddleware>();
 app.UseRateLimiter();
 app.UseAuthorization();
 
