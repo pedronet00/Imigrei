@@ -17,10 +17,11 @@ public record ImigranteResponseDto(
     string PaisOrigem,
     DateTime DataEntradaBrasil,
     string? Cidade,
-    string? Uf
+    string? Uf,
+    DateTime DataCadastro
 )
 {
     public static ImigranteResponseDto FromEntity(Imigrante i) =>
         new(i.Id, i.Nome, i.Cpf, i.DataNascimento, i.EstadoCivil, i.Email,
-            i.PaisOrigem, i.DataEntradaBrasil, i.Cidade, i.Uf);
+            i.PaisOrigem, i.DataEntradaBrasil, i.Cidade, i.Uf, i.DataCadastro);
 }

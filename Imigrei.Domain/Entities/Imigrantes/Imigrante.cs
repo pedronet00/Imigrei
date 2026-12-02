@@ -258,7 +258,7 @@ public class Imigrante
         Email = email;
         OcupacaoPrincipal = ocupacaoPrincipal;
         StatusEmissaoCPF = statusEmissaoCPF;
-        Cpf = cpf;
+        Cpf = SomenteDigitos(cpf);
         NomeMae = nomeMae;
         NomePai = nomePai;
         TaxaRnm = taxaRnm;
@@ -296,6 +296,20 @@ public class Imigrante
     {
         if (string.IsNullOrWhiteSpace(Nome))
             throw new DomainException("Nome não pode ser vazio.");
+
+        // O JSON aceita qualquer inteiro num enum; sem isso, valores fora da lista
+        // iam para o banco como "4", "5"...
+        if (!Enum.IsDefined(EstadoCivil))
+            throw new DomainException("Estado civil inválido.");
+
+        if (!Enum.IsDefined(MeioEntradaBrasil))
+            throw new DomainException("Meio de entrada no Brasil inválido.");
+
+        if (!Enum.IsDefined(DocumentoViagem))
+            throw new DomainException("Tipo de documento de viagem inválido.");
+
+        if (!Enum.IsDefined(StatusEmissaoCPF))
+            throw new DomainException("Status de emissão do CPF inválido.");
 
         if (Nome.Length > 200)
             throw new DomainException("Nome não pode ter mais que 200 caracteres.");
@@ -390,9 +404,28 @@ public class Imigrante
         ValidarTamanho(NomeMae, 200, "Nome da mãe");
         ValidarTamanho(NomePai, 200, "Nome do pai");
         ValidarTamanho(Telefone, 20, "Telefone");
+        ValidarTamanho(PaisEmissorDocumentoViagem, 100, "País emissor do documento de viagem");
+        ValidarTamanho(NumeroDocumentoViagem, 50, "Número do documento de viagem");
+        ValidarTamanho(CidadeEntradaBrasil, 100, "Cidade de entrada no Brasil");
+        ValidarTamanho(Logradouro, 200, "Rua");
+        ValidarTamanho(Complemento, 100, "Complemento");
+        ValidarTamanho(Bairro, 100, "Bairro");
+        ValidarTamanho(Cidade, 100, "Cidade");
+        ValidarTamanho(LogradouroTrabalho, 200, "Rua do trabalho");
+        ValidarTamanho(ComplementoTrabalho, 100, "Complemento do trabalho");
+        ValidarTamanho(BairroTrabalho, 100, "Bairro do trabalho");
+        ValidarTamanho(CidadeTrabalho, 100, "Cidade do trabalho");
 
-        if (Cpf is not null && Cpf.Length > 11)
-            throw new DomainException("CPF deve conter apenas os 11 dígitos, sem pontos ou traço.");
+        // Cpf já chega só com dígitos (máscara removida em DefinirDados).
+        if (Cpf is not null && Cpf.Length != 11)
+            throw new DomainException("CPF deve conter 11 dígitos.");
+    }
+
+    /// <summary>Remove máscara (pontos, traço). Sem nenhum dígito conta como não informado.</summary>
+    private static string? SomenteDigitos(string? valor)
+    {
+        var digitos = new string((valor ?? string.Empty).Where(char.IsDigit).ToArray());
+        return digitos.Length == 0 ? null : digitos;
     }
 
     private static void ValidarTamanho(string? valor, int maximo, string campo)

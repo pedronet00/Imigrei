@@ -24,6 +24,9 @@ public class ImigranteRepository : IImigranteRepository
     public async Task<IEnumerable<Imigrante>> GetAllAsync(CancellationToken cancellationToken = default)
         => await _context.Imigrantes
             .AsNoTracking()
+            // Sem ordem explícita o MySQL devolve pela PK (GUID aleatório): o
+            // cadastro recém-feito caía numa página qualquer da listagem.
+            .OrderByDescending(i => i.DataCadastro)
             .ToListAsync(cancellationToken);
 
     public async Task AddAsync(Imigrante imigrante, CancellationToken cancellationToken = default)

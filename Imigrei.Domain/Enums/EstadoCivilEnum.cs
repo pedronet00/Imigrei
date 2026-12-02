@@ -6,4 +6,6 @@ public enum EstadoCivilEnum
     Casado,
     Divorciado,
     Viuvo,
+    UniaoEstavel,
+    Separado,
 }
